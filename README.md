@@ -31,6 +31,25 @@ I then extended it into a production-style system using the tools below.
 
 ## Skills used
 
+### Machine learning and deep learning
+
+| Skill | Where |
+|---|---|
+| Python | Whole backend, training and evaluation code: type hints, dataclasses/TypedDict, ABCs, decorators, context managers |
+| Machine learning | Train/validation/test splits, accuracy and weighted F1 metrics, learning-rate scheduling, best-checkpoint selection |
+| Deep learning | Neural networks with batch norm, dropout, gradient clipping, mixed precision (`training/`) |
+| PyTorch | Custom `nn.Module`s, `Dataset`/`DataLoader`, training loops, `torchaudio` preprocessing (`train_cnn.py`, `train_multimodal.py`) |
+| CNNs / Computer vision | Custom CNN for facial-emotion recognition on FER-2013 with data augmentation (`train_cnn.py`); ViT face-expression model at inference |
+| NLP | Tokenisation, truncation/padding, emotion classification, negation and intensity cues in the RAG knowledge base |
+| Transformers | BERT fine-tuning on Twitter emotion data (`finetune_text.py`); cross-modal Transformer encoder with modality embeddings and a [CLS] token (`train_multimodal.py`) |
+| Hugging Face | `transformers` pipelines, `Trainer`, `AutoModel`/`AutoTokenizer`/processors, `datasets` |
+| Speech / audio processing | wav2vec2 speech-emotion recognition, resampling to 16 kHz, stereo-to-mono (`app/ml/audio_model.py`) |
+| Multimodal learning | Late fusion with renormalised weights at inference (`app/ml/fusion.py`); intermediate fusion in training |
+| NumPy, pandas, scikit-learn | Data loading, metric computation (`accuracy_score`, `f1_score`) |
+| Matplotlib | Training curves and confusion matrix (`training/plots.py`) |
+
+### Engineering and MLOps
+
 | Skill | Where |
 |---|---|
 | Advanced Git / GitHub | `CONTRIBUTING.md` (branching, conventional commits, rebase, bisect), PR + issue templates, CODEOWNERS, Dependabot, pre-commit |

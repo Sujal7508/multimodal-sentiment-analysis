@@ -10,6 +10,8 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
+from training.plots import plot_confusion_matrix, plot_history
+
 
 class EmotionCNN(nn.Module):
     def __init__(self, n_classes: int = 7):
@@ -59,6 +61,8 @@ def main():
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)
     sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, patience=3)
     loss_fn = nn.CrossEntropyLoss()
+    history = {"train_loss": [], "test_acc": []}
+    y_true, y_pred = [], []
 
     for epoch in range(args.epochs):
         model.train()
@@ -70,14 +74,21 @@ def main():
             opt.step()
         model.eval()
         correct = total = 0
+        y_true, y_pred = [], []
         with torch.no_grad():
             for x, y in test:
                 pred = model(x.to(device)).argmax(1).cpu()
                 correct += (pred == y).sum().item()
                 total += len(y)
+                y_true += y.tolist()
+                y_pred += pred.tolist()
         sched.step(1 - correct / total)
+        history["train_loss"].append(loss.item())
+        history["test_acc"].append(correct / total)
         print(f"epoch {epoch + 1}: loss={loss.item():.4f} test_acc={correct / total:.4f}")
     torch.save(model.state_dict(), "artifacts/emotion_cnn.pt")
+    plot_history(history)
+    plot_confusion_matrix(y_true, y_pred, train.dataset.classes)
 
 
 if __name__ == "__main__":

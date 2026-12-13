@@ -9,3 +9,4 @@ datasets==3.2.0
 pandas==2.2.3
 scikit-learn==1.6.0
 torchvision==0.20.1
+matplotlib==3.9.3
