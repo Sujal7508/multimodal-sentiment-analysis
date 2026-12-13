@@ -1,5 +1,5 @@
 # ---- builder ----
-FROM python:3.11-slim AS builder
+FROM python:3.13-slim AS builder
 WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential libpq-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -8,7 +8,7 @@ RUN pip install --no-cache-dir --prefix=/install \
     --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
 # ---- runtime ----
-FROM python:3.11-slim
+FROM python:3.13-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libpq5 ffmpeg \
     && rm -rf /var/lib/apt/lists/* && useradd -m appuser
 WORKDIR /app
