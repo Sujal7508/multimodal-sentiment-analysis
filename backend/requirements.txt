@@ -6,7 +6,7 @@ psycopg2-binary==2.9.10
 python-multipart==0.0.19
 transformers==4.47.0
 torch==2.5.1
-torchaudio==2.5.1
+torchaudio==2.11.1
 pillow==11.0.0
 numpy==1.26.4
 langchain==0.3.13
