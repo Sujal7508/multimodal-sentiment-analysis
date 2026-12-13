@@ -13,5 +13,5 @@ langchain==0.3.13
 langchain-community==0.3.13
 langchain-openai==0.2.14
 langgraph==0.2.60
-faiss-cpu==1.9.0
+faiss-cpu==1.16.1
 boto3==1.35.81
