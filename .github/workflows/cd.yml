@@ -23,7 +23,7 @@ jobs:
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: meta
         run: echo "tag=${GITHUB_REF_NAME/\//-}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
       - uses: aws-actions/configure-aws-credentials@v4
@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production   # requires manual approval in repo settings
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
