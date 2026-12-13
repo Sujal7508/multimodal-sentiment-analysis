@@ -1,0 +1,14 @@
+[
+  {
+    "question": "Final sentiment: negative. text model predicted positive (70%). image model predicted negative (85%). Input text: \"Oh great, another Monday.\" Why is this the sentiment, and do the modalities agree?",
+    "ground_truth": "The modalities disagree: positive words with an angry or sad face suggest sarcasm, so the overall sentiment is negative."
+  },
+  {
+    "question": "Final sentiment: positive. text model predicted positive (92%). audio model predicted positive (75%). Input text: \"Thanks so much, this is amazing!\" Why is this the sentiment, and do the modalities agree?",
+    "ground_truth": "Words of gratitude and praise plus high-energy, high-pitch speech indicate happiness; the modalities agree on positive."
+  },
+  {
+    "question": "Final sentiment: negative. audio model predicted negative (80%). Why is this the sentiment, and do the modalities agree?",
+    "ground_truth": "Low pitch, low energy and slow speaking rate are cues for sadness, giving a negative sentiment."
+  }
+]

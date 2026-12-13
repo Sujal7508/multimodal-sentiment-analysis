@@ -1,0 +1,4 @@
+/backend/app/ml/      @ml-team
+/backend/app/agents/  @ml-team
+/frontend/            @frontend-team
+/infra/ /k8s/         @platform-team

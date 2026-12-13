@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Multimodal Sentiment API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8000" }],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/healthz" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+      ] } }]
+    },
+    {
+      "name": "Predict text",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/predict/text",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"text\": \"I love how this turned out, great work!\"}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "const body = pm.response.json();",
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('has label', () => pm.expect(['positive','negative','neutral']).to.include(body.label));",
+        "pm.test('scores sum to 1', () => pm.expect(Object.values(body.scores).reduce((a,b)=>a+b,0)).to.be.closeTo(1, 1e-6));",
+        "pm.test('responds under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+        "pm.collectionVariables.set('predictionId', body.id);"
+      ] } }]
+    },
+    {
+      "name": "Predict text - validation error",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/predict/text",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"text\": \"\"}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('422', () => pm.response.to.have.status(422));"
+      ] } }]
+    },
+    {
+      "name": "Predict multimodal (form-data)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/predict/multimodal",
+        "body": { "mode": "formdata", "formdata": [
+          { "key": "text", "value": "what a terrible day", "type": "text" },
+          { "key": "explain", "value": "true", "type": "text" }
+        ] }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('has explanation', () => pm.expect(pm.response.json().explanation).to.be.a('string'));"
+      ] } }]
+    },
+    {
+      "name": "List predictions",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/predictions?limit=10" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('is array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+      ] } }]
+    },
+    {
+      "name": "Stats",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/predictions/stats" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('total >= 1', () => pm.expect(pm.response.json().total).to.be.at.least(1));"
+      ] } }]
+    },
+    {
+      "name": "Get prediction",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/predictions/{{predictionId}}" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));"
+      ] } }]
+    },
+    {
+      "name": "Delete prediction",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/predictions/{{predictionId}}" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('204', () => pm.response.to.have.status(204));"
+      ] } }]
+    }
+  ]
+}

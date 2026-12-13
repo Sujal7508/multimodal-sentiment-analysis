@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/hooks.ts","./src/main.tsx","./src/types.ts","./src/components/history.tsx","./src/components/predictform.tsx","./src/components/resultcard.tsx","./src/components/scorebars.tsx"],"version":"5.9.3"}
